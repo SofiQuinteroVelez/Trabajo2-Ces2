@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <style>
+        body { font-family: Arial, Helvetica, sans-serif; margin: 20px; }
+        section { margin-bottom: 24px; padding: 12px; border: 1px solid #ddd; border-radius: 6px;}
+        h2 { margin-top: 0; }
+        ul { margin: 0; padding-left: 20px; }
+    </style>
+</head>
+<body>
+<section>
+    <h2>Empleados y Gerente</h2>
+    <p>Gerente: <span th:text="${gerente.nombre}">Gerente</span> -
+        Departamento: <span th:text="${gerente.departamento}">Departamento</span> -
+        Nivel: <span th:text="${gerente.nivel}">Nivel</span></p>
+    <p>Empleados asignados al gerente:</p>
+    <ul>
+        <li th:each="j : ${listadoConIterator}" th:text="${j}">Empleado</li>
+    </ul>
+</section>
+
+<section>
+    <h2>ListIterator (Stack) y Iterator (Deque)</h2>
+    <h3>ListIterator sobre Stack:</h3>
+    <ul>
+        <li th:each="line : ${listadoConListIterator}" th:text="${line}">Listado Stack</li>
+    </ul>
+
+    <h3>Iterator sobre Deque (Gerente):</h3>
+    <ul>
+        <li th:each="line : ${listadoConIterator}" th:text="${line}">Listado Deque</li>
+    </ul>
+</section>
+
+<section>
+    <h2>Departamento TECNOLOGIA </h2>
+    <ul>
+        <li th:if="${#lists.isEmpty(nombresTecnologia)}">No hay empleados de TECNOLOGIA en este conjunto.</li>
+        <li th:each="name : ${nombresTecnologia}" th:text="${name}">Nombre</li>
+    </ul>
+</section>
+
+<section>
+    <h2>Function & ver total de ventas</h2>
+    <p>Empleado: <strong th:text="${primerEmpleadoNombre}">Nombre</strong></p>
+    <p>Total de ventas: <strong th:text="${totalVentasPrimerEmpleado}">0</strong></p>
+</section>
+
+</body>
+</html>
